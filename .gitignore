@@ -10,7 +10,6 @@ distribution/
 *.zip
 Sincronizar-Final.bat
 design-qa.md
-.openai/
 
 # Runtime state and secrets
 config.json
