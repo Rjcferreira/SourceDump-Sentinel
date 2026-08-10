@@ -1,0 +1,3 @@
+import assert from "node:assert/strict"; import {access} from "node:fs/promises"; import test from "node:test"; import worker from "../worker/index.js";
+test("falls back to app shell",async()=>{const response=await worker.fetch(new Request("https://example.test/route",{headers:{accept:"text/html"}}),{ASSETS:{fetch:async r=>new Response(new URL(r.url).pathname==="/index.html"?"app":"missing",{status:new URL(r.url).pathname==="/index.html"?200:404})}});assert.equal(response.status,200)});
+test("emits hosting files",async()=>{await access(new URL("../dist/client/index.html",import.meta.url));await access(new URL("../dist/server/index.js",import.meta.url));await access(new URL("../dist/.openai/hosting.json",import.meta.url))});

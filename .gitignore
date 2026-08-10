@@ -1,0 +1,39 @@
+# Build output
+**/bin/
+**/obj/
+node_modules/
+dist/
+release/
+distribution/
+
+# Local packages and helper files
+*.zip
+Sincronizar-Final.bat
+design-qa.md
+.openai/
+
+# Runtime state and secrets
+config.json
+ipc.json
+*.token
+*.key
+*.pfx
+*.p12
+*.pem
+logs/
+*.log
+
+# IDE and operating system
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.old
+*.userprefs

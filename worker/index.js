@@ -1,0 +1,1 @@
+export default { async fetch(request,env){ const response=await env.ASSETS.fetch(request); const html=request.headers.get("accept")?.includes("text/html"); if(response.status!==404||!html||!["GET","HEAD"].includes(request.method)) return response; const url=new URL(request.url);url.pathname="/index.html";url.search="";return env.ASSETS.fetch(new Request(url,request)); } };

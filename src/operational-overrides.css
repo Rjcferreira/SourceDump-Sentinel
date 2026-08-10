@@ -1,0 +1,27 @@
+.op-mini-search {
+  width: 210px;
+  height: 31px;
+  padding: 0 9px;
+  border: 1px solid #263945;
+  border-radius: 4px;
+  background: #071017;
+  color: #728693;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.op-mini-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #c9d5dc;
+  font-size: 10px;
+}
+
+.op-more {
+  padding: 12px 0 0;
+  display: flex;
+  justify-content: center;
+}
