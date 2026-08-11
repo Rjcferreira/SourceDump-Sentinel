@@ -5,7 +5,7 @@
 
   [![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011%20%7C%20Server-00c8ff?style=for-the-badge&logo=windows)](#compatibilidade)
   [![.NET](https://img.shields.io/badge/.NET-8.0-7b61ff?style=for-the-badge&logo=dotnet)](#compilar)
-  [![Release](https://img.shields.io/badge/release-v0.4.2-16e0a1?style=for-the-badge)](../../releases)
+  [![Release](https://img.shields.io/badge/release-v0.4.3-16e0a1?style=for-the-badge)](../../releases)
   [![Free](https://img.shields.io/badge/distribuição-gratuita-ffb020?style=for-the-badge)](LICENSE.md)
 </div>
 
