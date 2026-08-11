@@ -46,6 +46,7 @@ object StatusPayload()
         learningRemainingSeconds = Math.Max(0, (int)(TimeSpan.FromMinutes(store.Current.LearningMinutes)-elapsed).TotalSeconds),
         hostName=state.HostName, os=state.Os, interfaceName=state.InterfaceName, localAddress=state.LocalAddress,
         receivedMbps=Math.Round(state.ReceivedMbps,2), sentMbps=Math.Round(state.SentMbps,2), blockedMbps=Math.Round(state.BlockedMbps,2),
+        receivedPps=Math.Round(state.ReceivedPps,1), sentPps=Math.Round(state.SentPps,1), metricMode=state.MetricMode,
         activeConnections=state.ActiveConnections, blockedHosts=state.Blocked.Count,
         uptime=$"{(DateTimeOffset.UtcNow-state.StartedAt).Days:00}d {(DateTimeOffset.UtcNow-state.StartedAt).Hours:00}h {(DateTimeOffset.UtcNow-state.StartedAt).Minutes:00}m",
         updatedSeconds=0, allowedPercent=state.FirewallReady?98:72, monitoredHosts=state.Sources.Count,

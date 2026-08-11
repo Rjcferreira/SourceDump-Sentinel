@@ -5,7 +5,8 @@ namespace SourceDump.Sentinel;
 
 public sealed record SecurityEvent(DateTimeOffset At, string Level, string Title, string Source, string Value, string Ago = "agora");
 public sealed record BlockedHost(string Address, string Reason, DateTimeOffset BlockedAt, DateTimeOffset ExpiresAt, string RuleName);
-public sealed record TrafficSample(DateTimeOffset At, double ReceivedMbps, double SentMbps, double BlockedMbps, int Connections);
+public sealed record TrafficSample(DateTimeOffset At, double ReceivedMbps, double SentMbps, double BlockedMbps, int Connections,
+    double ReceivedPps = 0, double SentPps = 0, string MetricMode = "mbps");
 public sealed record ManualBlockRequest(string Address, string? Reason, int? Minutes);
 public sealed class SourceWindow
 {
@@ -36,10 +37,15 @@ public sealed class SentinelState
     public double ReceivedMbps { get; set; }
     public double SentMbps { get; set; }
     public double BlockedMbps { get; set; }
+    public double ReceivedPps { get; set; }
+    public double SentPps { get; set; }
+    public string MetricMode { get; set; } = "mbps";
     public int ActiveConnections { get; set; }
     public int ExposedServices { get; set; }
     public long LastReceivedBytes { get; set; }
     public long LastSentBytes { get; set; }
+    public long LastReceivedPackets { get; set; }
+    public long LastSentPackets { get; set; }
     public DateTimeOffset LastSampleAt { get; set; } = DateTimeOffset.UtcNow;
     public ConcurrentDictionary<string, SourceWindow> Sources { get; } = new();
     public ConcurrentDictionary<string, BlockedHost> Blocked { get; } = new();

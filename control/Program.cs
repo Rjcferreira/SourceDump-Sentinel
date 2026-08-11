@@ -25,7 +25,7 @@ if (int.TryParse(Environment.GetEnvironmentVariable("SENTINEL_PANEL_PORT"), out 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddHttpClient("engine", client => { client.BaseAddress = new Uri($"http://127.0.0.1:{credentials.InternalPort}"); client.Timeout = TimeSpan.FromSeconds(5); client.DefaultRequestHeaders.Add("X-Sentinel-Control", credentials.ControlToken); });
 var app = builder.Build();
-const string controlVersion = "0.4.3";
+const string controlVersion = "0.4.4";
 var webRoot = Path.Combine(AppContext.BaseDirectory, "wwwroot");
 if (Directory.Exists(webRoot))
 {

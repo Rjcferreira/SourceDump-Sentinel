@@ -3,10 +3,12 @@ using System.Text.Json;
 namespace SourceDump.Sentinel;
 
 public sealed record ObservedConnection(string Key, string RemoteAddress, int RemotePort, int LocalPort, string State);
-public sealed record ObservedInterface(string Id, string Name, string Description, string Status, string Type, double SpeedMbps, string[] Addresses, long ReceivedBytes, long SentBytes);
+public sealed record ObservedInterface(string Id, string Name, string Description, string Status, string Type, double SpeedMbps, string[] Addresses,
+    long ReceivedBytes, long SentBytes, long ReceivedPackets = 0, long SentPackets = 0);
 public sealed record ObservedService(string Protocol, string Address, int Port);
 public sealed record SensorSnapshot(DateTimeOffset At, long ReceivedBytes, long SentBytes, int ActiveConnections,
-    ObservedConnection[] NewConnections, ObservedInterface[] Interfaces, ObservedService[] Services);
+    ObservedConnection[] NewConnections, ObservedInterface[] Interfaces, ObservedService[] Services,
+    long ReceivedPackets = 0, long SentPackets = 0);
 
 public sealed class IpcCredentials
 {

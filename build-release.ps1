@@ -165,7 +165,7 @@ try {
         ConvertTo-Json | Set-Content -LiteralPath (Join-Path $web 'build-info.json') -Encoding UTF8
 
     Write-Step 85 'A adicionar instalador e ferramentas de manutenção...'
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Instalar.bat'), (Join-Path $PSScriptRoot 'Atualizar.bat'), (Join-Path $PSScriptRoot 'Desinstalar.bat') -Destination $Output
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Instalar.bat'), (Join-Path $PSScriptRoot 'Atualizar.bat'), (Join-Path $PSScriptRoot 'Desinstalar.bat'), (Join-Path $PSScriptRoot 'Recolher-Diagnostico.bat') -Destination $Output
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'installer') -Destination $Output -Recurse
 
     Write-Step 95 'A compactar a distribuição win-x64...'

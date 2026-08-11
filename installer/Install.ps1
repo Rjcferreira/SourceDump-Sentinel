@@ -6,7 +6,7 @@ $dataRoot=Join-Path $env:ProgramData 'SourceDumpSentinel'
 $logRoot=Join-Path $dataRoot 'logs'
 $logFile=Join-Path $logRoot ("install-{0:yyyyMMdd-HHmmss}.log" -f (Get-Date))
 $legacyTask='SourceDump Sentinel';$engineTask='SourceDump Sentinel Engine';$sensorTask='SourceDump Sentinel Sensor';$controlTask='SourceDump Sentinel Control'
-$expectedVersion='0.4.3'
+$expectedVersion='0.4.4'
 $configPath=Join-Path $dataRoot 'config.json';$panelPort=8090
 if(Test-Path $configPath){try{$saved=Get-Content -LiteralPath $configPath -Raw|ConvertFrom-Json;if($saved.PanelPort -ge 1025 -and $saved.PanelPort -le 65535){$panelPort=[int]$saved.PanelPort}}catch{}}
 function Step([int]$Percent,[string]$Text){$filled=[math]::Floor($Percent/5);$bar=('#'*$filled)+('-'*(20-$filled));Write-Host ("[{0}] {1,3}%  {2}" -f $bar,$Percent,$Text) -ForegroundColor Cyan;Add-Content -LiteralPath $logFile -Value ("{0:u} [{1}%] {2}" -f (Get-Date),$Percent,$Text)}

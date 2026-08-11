@@ -26,11 +26,16 @@ public sealed class DefenseEngineService(SentinelState state, ConfigStore config
     public async Task IngestAsync(SensorSnapshot snapshot, CancellationToken ct)
     {
         var now=snapshot.At;var seconds=Math.Max(.05,(now-state.LastSampleAt).TotalSeconds);
-        if(state.LastReceivedBytes>0){state.ReceivedMbps=Math.Max(0,(snapshot.ReceivedBytes-state.LastReceivedBytes)*8/seconds/1_000_000d);state.SentMbps=Math.Max(0,(snapshot.SentBytes-state.LastSentBytes)*8/seconds/1_000_000d);}
+        if(state.LastReceivedBytes>0){state.ReceivedMbps=Rate(snapshot.ReceivedBytes,state.LastReceivedBytes,seconds)*8/1_000_000d;state.SentMbps=Rate(snapshot.SentBytes,state.LastSentBytes,seconds)*8/1_000_000d;}
+        if(state.LastReceivedPackets>0){state.ReceivedPps=Rate(snapshot.ReceivedPackets,state.LastReceivedPackets,seconds);state.SentPps=Rate(snapshot.SentPackets,state.LastSentPackets,seconds);}
+        if(snapshot.ReceivedBytes>0||snapshot.SentBytes>0)state.MetricMode="mbps";
+        else if(snapshot.ReceivedPackets>0||snapshot.SentPackets>0)state.MetricMode="pps";
         state.LastReceivedBytes=snapshot.ReceivedBytes;state.LastSentBytes=snapshot.SentBytes;state.LastSampleAt=now;state.LastSensorAt=DateTimeOffset.UtcNow;
+        state.LastReceivedPackets=snapshot.ReceivedPackets;state.LastSentPackets=snapshot.SentPackets;
         state.ActiveConnections=snapshot.ActiveConnections;state.Interfaces=snapshot.Interfaces;state.Services=snapshot.Services;state.ExposedServices=snapshot.Services.Select(x=>(x.Protocol,x.Port)).Distinct().Count();
-        var primary=snapshot.Interfaces.OrderByDescending(x=>x.ReceivedBytes).FirstOrDefault();if(primary is not null){state.InterfaceName=primary.Name;state.LocalAddress=primary.Addresses.FirstOrDefault(x=>IPAddress.TryParse(x,out var ip)&&ip.AddressFamily==System.Net.Sockets.AddressFamily.InterNetwork&&!IPAddress.IsLoopback(ip))??"Sem IPv4";foreach(var address in primary.Addresses)state.SafeAddresses.Add(address);}
-        state.AddSample(new(now,Math.Round(state.ReceivedMbps,3),Math.Round(state.SentMbps,3),Math.Round(state.BlockedMbps,3),state.ActiveConnections));
+        var primary=snapshot.Interfaces.OrderByDescending(x=>x.ReceivedBytes>0?x.ReceivedBytes:x.ReceivedPackets).FirstOrDefault();if(primary is not null){state.InterfaceName=primary.Name;state.LocalAddress=primary.Addresses.FirstOrDefault(x=>IPAddress.TryParse(x,out var ip)&&ip.AddressFamily==System.Net.Sockets.AddressFamily.InterNetwork&&!IPAddress.IsLoopback(ip))??"Sem IPv4";foreach(var address in primary.Addresses)state.SafeAddresses.Add(address);}
+        state.AddSample(new(now,Math.Round(state.ReceivedMbps,3),Math.Round(state.SentMbps,3),Math.Round(state.BlockedMbps,3),state.ActiveConnections,
+            Math.Round(state.ReceivedPps,1),Math.Round(state.SentPps,1),state.MetricMode));
 
         foreach(var connection in snapshot.NewConnections)
         {
@@ -47,4 +52,6 @@ public sealed class DefenseEngineService(SentinelState state, ConfigStore config
 
     private async Task ExpireBlocksAsync(CancellationToken ct)
     { foreach(var pair in state.Blocked.Where(x=>x.Value.ExpiresAt<=DateTimeOffset.UtcNow).ToArray())if(state.Blocked.TryRemove(pair.Key,out var item)){await firewall.RemoveAsync(item,ct);state.AddEvent(new(DateTimeOffset.UtcNow,"BAIXA","Bloqueio expirado",item.Address,"acesso restaurado"));} }
+
+    private static double Rate(long current,long previous,double seconds) => current>=previous ? Math.Max(0,(current-previous)/seconds) : 0;
 }

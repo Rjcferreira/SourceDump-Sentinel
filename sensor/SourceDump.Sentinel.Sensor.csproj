@@ -9,7 +9,8 @@
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
     <PublishTrimmed>false</PublishTrimmed>
-    <Version>0.4.3</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>0.4.4</Version>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="..\shared\SourceDump.Sentinel.Shared.csproj" /></ItemGroup>
 </Project>
