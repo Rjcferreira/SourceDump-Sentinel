@@ -71,13 +71,13 @@ O Sentinel protege o host e reage ao tráfego que chega ao Windows. Não substit
 
 ## Compilar
 
-Requisitos de desenvolvimento: .NET SDK 8, Node.js e PowerShell.
+Em Windows 10/11 ou Windows Server x64, o script de release verifica automaticamente o SDK .NET 8 e o Node.js. Se estiverem ausentes, instala cópias locais em `%LOCALAPPDATA%\SDDeps`, sem alterar o PATH global nem exigir reinício. A primeira compilação necessita de acesso à Internet para descarregar as dependências oficiais.
 
 ```powershell
-npm install
-npm run build
 powershell -ExecutionPolicy Bypass -File .\build-release.ps1
 ```
+
+O ZIP produzido continua a ser `win-x64` e self-contained; as máquinas onde a release é instalada não precisam de .NET nem de Node.js.
 
 ## Contribuir
 
