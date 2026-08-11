@@ -49,6 +49,8 @@ Os executáveis `win-x64` são self-contained: a máquina de destino não precis
 
 Para atualizar uma instalação existente, extrai a nova versão numa pasta limpa e executa `Atualizar.bat` como Administrador.
 
+Se o painel, os gráficos ou algum agente não funcionarem corretamente, executa `Recolher-Diagnostico.bat` como Administrador. O utilitário não altera a instalação: cria no Ambiente de Trabalho um ZIP com o estado dos três agentes, tarefas, serviços defensivos, portas, telemetria e excertos sanitizados dos logs. Tokens, nome da máquina, utilizador e endereços IPv4 são ocultados automaticamente; revê sempre o ZIP antes de o partilhares.
+
 ## Compatibilidade
 
 - Windows 10 x64
